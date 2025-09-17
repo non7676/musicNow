@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSongIndex = 0;
     let isPlaying = false;
 
-    const JSON_URL = "https://raw.githubusercontent.com/non7676/musicLists/blob/main/featuredMusic.json";
+    const JSON_URL = "https://raw.githubusercontent.com/non7676/musicNow/refs/heads/main/featuredMusic.json";
 
     // --- Data Fetching ---
     async function fetchSongs() {
