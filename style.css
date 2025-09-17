@@ -1,0 +1,308 @@
+/* --- Google Fonts & General Styling --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #121212;
+    --primary-color: #1DB954;
+    --secondary-color: #282828;
+    --text-color: #FFFFFF;
+    --text-secondary-color: #B3B3B3;
+    --hover-color: #3a3a3a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 100px; /* Space for the fixed player */
+}
+
+/* --- Main Container & Header --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+/* --- Playlist --- */
+.playlist-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--secondary-color);
+    padding: 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.song-item:hover {
+    background-color: var(--hover-color);
+}
+
+.song-item.playing {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.song-item.playing .song-artist, .song-item.playing .song-duration {
+    color: #e0e0e0;
+}
+
+
+.song-cover {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.song-details {
+    flex-grow: 1;
+}
+
+.song-title {
+    font-weight: 600;
+    font-size: 1rem;
+    display: block;
+}
+
+.song-artist {
+    font-size: 0.85rem;
+    color: var(--text-secondary-color);
+}
+
+.download-btn {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.download-btn:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- Player --- */
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #181818;
+    border-top: 1px solid #282828;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.player-song-info {
+    display: flex;
+    align-items: center;
+    width: 25%;
+}
+
+.player-album-art {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    margin-right: 15px;
+}
+
+.player-song-details {
+    display: flex;
+    flex-direction: column;
+}
+
+#player-song-title {
+    font-weight: 600;
+}
+
+#player-song-artist {
+    font-size: 0.8rem;
+    color: var(--text-secondary-color);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin: 0 15px;
+    transition: color 0.2s ease;
+}
+
+.control-btn:hover {
+    color: var(--text-color);
+}
+
+.play-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.player-progress-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.time {
+    font-size: 0.75rem;
+    color: var(--text-secondary-color);
+    min-width: 40px;
+    text-align: center;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    width: 100%;
+    max-width: 500px;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #4d4d4d;
+    height: 4px;
+    border-radius: 4px;
+}
+input[type="range"]::-moz-range-track {
+    background: #4d4d4d;
+    height: 4px;
+    border-radius: 4px;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -4px; /* Centers thumb on track */
+    background-color: var(--text-color);
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+input[type="range"]::-moz-range-thumb {
+    border: none;
+    background-color: var(--text-color);
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+input[type=range]:hover::-webkit-slider-thumb {
+  background-color: var(--primary-color);
+}
+input[type=range]:hover::-moz-range-thumb {
+  background-color: var(--primary-color);
+}
+
+
+.player-volume-container {
+    display: flex;
+    align-items: center;
+    width: 25%;
+    justify-content: flex-end;
+}
+
+.player-volume-container i {
+    color: var(--text-secondary-color);
+}
+
+.volume-bar {
+    max-width: 100px;
+    margin: 0 10px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 180px; /* More space for stacked player */
+    }
+    .player {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        text-align: center;
+    }
+    .player-song-info, .player-controls, .player-volume-container {
+        width: 100%;
+        justify-content: center;
+    }
+    .player-song-info {
+        margin-bottom: 10px;
+    }
+    .player-controls {
+        order: -1; /* Move controls above progress bar */
+        margin-bottom: 10px;
+    }
+    .player-progress-container {
+        width: 90%;
+        margin-bottom: 10px;
+    }
+    .player-volume-container {
+        display: none; /* Hide volume on small screens for simplicity */
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .playlist-container {
+        grid-template-columns: 1fr;
+    }
+    .song-details {
+        max-width: 180px; /* Prevent text overflow */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
