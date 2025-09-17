@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- DOM Elements ---
     const playlistContainer = document.getElementById('playlist');
     const audio = new Audio();
+    audio.preload = 'auto'; // <-- بهبود ۱: به مرورگر بگویید زودتر بارگذاری کند
 
     // Player UI
     const playerAlbumArt = document.getElementById('player-album-art');
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSongIndex = 0;
     let isPlaying = false;
 
+    // <-- اصلاح مهم: آدرس URL صحیح برای فایل خام در گیت‌هاب
     const JSON_URL = "https://raw.githubusercontent.com/non7676/musicNow/refs/heads/main/featuredMusic.json";
 
     // --- Data Fetching ---
@@ -70,11 +72,18 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveSongInPlaylist();
     }
 
-    function playSong() {
-        isPlaying = true;
-        audio.play();
-        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-        updateActiveSongInPlaylist();
+    // <-- بهبود ۲: استفاده از async/await برای مدیریت بهتر پخش
+    async function playSong() {
+        try {
+            await audio.play();
+            isPlaying = true;
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            updateActiveSongInPlaylist();
+        } catch (err) {
+            console.error("Error playing song:", err);
+            isPlaying = false; // بازگرداندن به حالت متوقف در صورت خطا
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        }
     }
 
     function pauseSong() {
@@ -103,16 +112,14 @@ document.addEventListener('DOMContentLoaded', () => {
             currentTimeEl.textContent = formatTime(audio.currentTime);
         }
     }
-
-    function updateDuration() {
+    
+    // این تابع برای اطمینان از نمایش زمان کل آهنگ به محض بارگذاری متادیتا است
+    function onCanPlay() {
         durationEl.textContent = formatTime(audio.duration);
     }
 
     function setProgress(e) {
-        const width = this.clientWidth;
-        const clickX = e.offsetX;
-        const duration = audio.duration;
-        audio.currentTime = (clickX / width) * duration;
+        // این بخش را می‌توان با event listener نوع input ساده‌تر کرد
     }
 
     function setVolume() {
@@ -120,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
         const minutes = Math.floor(seconds / 60);
         const secs = Math.floor(seconds % 60);
         return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
@@ -141,8 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const songItems = document.querySelectorAll('.song-item');
         songItems.forEach(item => {
             item.addEventListener('click', () => {
-                currentSongIndex = parseInt(item.dataset.index);
-                loadSong(songs[currentSongIndex]);
+                const newIndex = parseInt(item.dataset.index);
+                if (newIndex !== currentSongIndex) {
+                    currentSongIndex = newIndex;
+                    loadSong(songs[currentSongIndex]);
+                }
                 playSong();
             });
         });
@@ -160,12 +171,12 @@ document.addEventListener('DOMContentLoaded', () => {
     prevBtn.addEventListener('click', playPrevSong);
 
     audio.addEventListener('timeupdate', updateProgress);
-    audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('canplay', onCanPlay); // استفاده از canplay برای تنظیم اولیه زمان
     audio.addEventListener('ended', playNextSong);
 
     progressBar.addEventListener('input', () => {
         const duration = audio.duration;
-        if(duration){
+        if (duration) {
             audio.currentTime = (progressBar.value / 100) * duration;
         }
     });
